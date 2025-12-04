@@ -1,0 +1,116 @@
+.captain-failsafe-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+  background: rgba(245, 240, 235, 0.92);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  font-family: var(--font-dyslexia);
+}
+
+/* Voice mode adjustments */
+.captain-failsafe-overlay.voice-mode {
+  background: rgba(250, 248, 245, 0.98);
+  padding: 2rem;
+}
+
+.failsafe-inner {
+  max-width: 500px;
+  width: 90%;
+  padding: 2rem;
+  border-radius: 12px;
+  background: rgba(255, 253, 251, 0.95);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(175, 150, 130, 0.2);
+}
+
+/* States */
+.dormant {
+  display: none;
+  opacity: 0;
+}
+
+.detecting {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.recovering {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.recovered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.failed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Progress indicator */
+.recovery-progress {
+  height: 6px;
+  background: rgba(200, 190, 180, 0.3);
+  border-radius: 3px;
+  margin: 1.5rem 0;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #a9927e, #d4bda0);
+  transition: width 0.7s ease;
+}
+
+/* Buttons */
+.acknowledge-button,
+.recovery-button {
+  background: rgba(175, 150, 130, 0.15);
+  border: 1px solid #a9927e;
+  color: #5e4c3d;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.acknowledge-button:hover,
+.recovery-button:hover {
+  background: rgba(175, 150, 130, 0.25);
+}
+
+.recovery-button.primary {
+  background: rgba(164, 140, 120, 0.25);
+}
+
+.recovery-button.secondary {
+  background: transparent;
+  margin-left: 1rem;
+}
+
+/* Footer */
+.failsafe-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(175, 150, 130, 0.15);
+  color: #7a6a5a;
+  font-size: 0.85rem;
+}
+
+/* Accessibility focus states */
+button:focus {
+  outline: 2px solid #d4a86c;
+  outline-offset: 2px;
+}

@@ -1,0 +1,804 @@
+/* HOLIDAYGO2 GLOBAL STYLES - Neurodiverse Safe v1.9 */
+/* Licensed under Pantheon Resonance License (PRL) */
+
+/**
+ * SAFETY PROTOCOLS
+ * 1. Minimum 4.5:1 contrast for all text
+ * 2. No animations faster than 300ms cycles
+ * 3. Font-size minimum 16px for body text
+ * 4. Line-height minimum 1.5 for readability
+ * 5. Interactive elements ≥ 44x44px touch targets
+ */
+
+/* ----------------------------
+   RESET & FOUNDATIONS
+   ---------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Emotional resonance base */
+  --resonance-calm: 210, 85%, 92%;
+  --resonance-content: 150, 70%, 85%;
+  --resonance-alert: 40, 100%, 85%;
+  --resonance-fatigue: 260, 30%, 85%;
+  --resonance-overload: 0, 70%, 85%;
+  
+  /* Oracle resonance levels */
+  --oracle-alpha: hsla(200, 15%, 50%, 0.03);
+  --oracle-beta: hsla(180, 25%, 55%, 0.07);
+  --oracle-gamma: hsla(160, 35%, 60%, 0.1);
+  
+  /* Core palette */
+  --color-primary: hsl(210, 70%, 50%);
+  --color-secondary: hsl(150, 60%, 40%);
+  --color-accent: hsl(40, 100%, 50%);
+  --color-danger: hsl(0, 70%, 50%);
+  --color-success: hsl(150, 70%, 40%);
+  --color-warning: hsl(40, 100%, 50%);
+  --color-info: hsl(200, 80%, 50%);
+  
+  /* Typography */
+  --font-base: 'OpenDyslexic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  --font-alt: 'OpenDyslexic', Georgia, serif;
+  --font-mono: 'OpenDyslexic Mono', monospace;
+  
+  /* Spacing */
+  --space-xxs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-xxl: 3rem;
+  
+  /* Borders */
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-full: 9999px;
+  --border-width: 1.5px;
+  
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.35s ease;
+  --transition-slow: 0.5s ease;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  
+  /* Z-index */
+  --z-base: 1;
+  --z-overlay: 10;
+  --z-modal: 20;
+  --z-max: 100;
+}
+
+/* ----------------------------
+   BASE ELEMENTS
+   ---------------------------- */
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-base);
+  line-height: 1.6;
+  color: hsl(210, 30%, 25%);
+  background-color: hsl(210, 85%, 98%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-alt);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: var(--space-sm);
+  color: hsl(210, 40%, 20%);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1.1rem; }
+
+p {
+  margin-bottom: var(--space-md);
+  max-width: 75ch;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: color-mix(in srgb, var(--color-primary) 80%, black);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Lists */
+ul, ol {
+  padding-left: var(--space-lg);
+  margin-bottom: var(--space-md);
+}
+
+li {
+  margin-bottom: var(--space-xs);
+}
+
+/* ----------------------------
+   LAYOUT UTILITIES
+   ---------------------------- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.flex {
+  display: flex;
+}
+
+.grid {
+  display: grid;
+}
+
+.flow > * + * {
+  margin-top: var(--space-md);
+}
+
+/* Spacing utilities */
+.padding-sm { padding: var(--space-sm); }
+.padding-md { padding: var(--space-md); }
+.padding-lg { padding: var(--space-lg); }
+
+.margin-top-sm { margin-top: var(--space-sm); }
+.margin-top-md { margin-top: var(--space-md); }
+.margin-top-lg { margin-top: var(--space-lg); }
+
+/* ----------------------------
+   ACCESSIBILITY CORE
+   ---------------------------- */
+/* Focus states */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  background: white;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius-sm);
+  transform: translateY(-200%);
+  transition: transform 0.3s ease;
+  z-index: var(--z-max);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ----------------------------
+   EMOTIONAL RESONANCE SYSTEM
+   ---------------------------- */
+.resonance-calm {
+  --resonance-bg: hsl(var(--resonance-calm));
+  --resonance-border: hsl(210, 50%, 80%);
+  --resonance-text: hsl(210, 50%, 30%);
+  --resonance-icon: hsl(210, 70%, 50%);
+}
+
+.resonance-content {
+  --resonance-bg: hsl(var(--resonance-content));
+  --resonance-border: hsl(150, 40%, 70%);
+  --resonance-text: hsl(150, 40%, 25%);
+  --resonance-icon: hsl(150, 60%, 40%);
+}
+
+.resonance-alert {
+  --resonance-bg: hsl(var(--resonance-alert));
+  --resonance-border: hsl(40, 80%, 75%);
+  --resonance-text: hsl(40, 80%, 30%);
+  --resonance-icon: hsl(40, 100%, 45%);
+}
+
+.resonance-fatigue {
+  --resonance-bg: hsl(var(--resonance-fatigue));
+  --resonance-border: hsl(260, 25%, 75%);
+  --resonance-text: hsl(260, 25%, 30%);
+  --resonance-icon: hsl(260, 45%, 50%);
+}
+
+.resonance-overload {
+  --resonance-bg: hsl(var(--resonance-overload));
+  --resonance-border: hsl(0, 60%, 80%);
+  --resonance-text: hsl(0, 60%, 30%);
+  --resonance-icon: hsl(0, 80%, 45%);
+  
+  /* Visual simplification */
+  --element-border-radius: 8px;
+  --resonance-padding-reduction: 0.5rem;
+}
+
+/* ----------------------------
+   AGENTIC INTEGRATION
+   ---------------------------- */
+/* Ch@ voice presence */
+.chat-presence-indicator {
+  position: relative;
+}
+
+.chat-presence-indicator::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--resonance-icon);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: 
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.chat-presence-indicator.active::after {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--resonance-icon) 30%, transparent);
+}
+
+/* Oracle resonance grid */
+.oracle-resonance {
+  position: relative;
+  overflow: hidden;
+}
+
+.oracle-resonance::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    linear-gradient(90deg, var(--oracle-alpha) 1px, transparent 1px),
+    linear-gradient(180deg, var(--oracle-alpha) 1px, transparent 1px);
+  background-size: 20px 20px;
+  animation: resonance-drift 120s linear infinite;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: 0;
+}
+
+@keyframes resonance-drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+/* He@l monitor */
+.heal-monitor {
+  position: relative;
+  border-left: 3px solid transparent;
+  transition: border-color 0.8s ease;
+}
+
+.heal-monitor.stable {
+  border-left-color: var(--color-success);
+}
+
+.heal-monitor.elevated {
+  border-left-color: var(--color-warning);
+}
+
+.heal-monitor.critical {
+  border-left-color: var(--color-danger);
+}
+
+/* ----------------------------
+   SAFETY CONTROLS
+   ---------------------------- */
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .oracle-resonance::before {
+    animation: none !important;
+  }
+}
+
+/* Dyslexia mode */
+[data-dyslexia-mode="true"] {
+  font-family: 'OpenDyslexic', sans-serif;
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+}
+
+[data-dyslexia-mode="true"] p,
+[data-dyslexia-mode="true"] li {
+  font-size: 1.1rem;
+}
+
+[data-dyslexia-mode="true"] h1,
+[data-dyslexia-mode="true"] h2,
+[data-dyslexia-mode="true"] h3 {
+  letter-spacing: 0.05em;
+}
+
+/* Cognitive load reduction */
+.cognitive-reduction {
+  --space-md: 1.2rem;
+  --space-lg: 1.8rem;
+}
+
+.cognitive-reduction * {
+  background-image: none !important;
+}
+
+.cognitive-reduction .resonance-state {
+  background-color: hsl(0, 0%, 98%) !important;
+  color: hsl(0, 0%, 30%) !important;
+  border-color: hsl(0, 0%, 90%) !important;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  * {
+    color: black !important;
+    background: white !important;
+  }
+  
+  :focus-visible {
+    outline: 3px solid black !important;
+  }
+}
+
+/* ----------------------------
+   UTILITY CLASSES
+   ---------------------------- */
+/* Text utilities */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-sm { font-size: 0.875rem; }
+.text-md { font-size: 1rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+
+.font-bold { font-weight: 700; }
+.font-semibold { font-weight: 600; }
+.font-normal { font-weight: 400; }
+
+/* Color utilities */
+.text-primary { color: var(--color-primary); }
+.text-secondary { color: var(--color-secondary); }
+.text-success { color: var(--color-success); }
+.text-danger { color: var(--color-danger); }
+.text-warning { color: var(--color-warning); }
+.text-info { color: var(--color-info); }
+
+.bg-primary { background-color: var(--color-primary); }
+.bg-secondary { background-color: var(--color-secondary); }
+.bg-success { background-color: var(--color-success); }
+.bg-danger { background-color: var(--color-danger); }
+.bg-warning { background-color: var(--color-warning); }
+.bg-info { background-color: var(--color-info); }
+
+/* ----------------------------
+   DARK MODE (RESPECTFUL)
+   ---------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --resonance-calm: 210, 30%, 18%;
+    --resonance-content: 150, 25%, 20%;
+    --resonance-alert: 40, 30%, 22%;
+    --resonance-fatigue: 260, 20%, 22%;
+    --resonance-overload: 0, 30%, 22%;
+    
+    --color-primary: hsl(210, 80%, 60%);
+    --color-secondary: hsl(150, 70%, 50%);
+  }
+  
+  body {
+    background-color: hsl(210, 15%, 12%);
+    color: hsl(0, 0%, 90%);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: hsl(0, 0%, 95%);
+  }
+}
+
+/* ----------------------------
+   PRINT ADJUSTMENTS
+   ---------------------------- */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12pt;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  a::after {
+    content: " (" attr(href) ")";
+    font-size: 0.9em;
+    font-weight: normal;
+  }
+}
+
+:root {
+  --font-scale-factor: 1;
+  --line-height: 1.5;
+  --letter-spacing: 0;
+}
+
+html {
+  font-size: calc(1rem * var(--font-scale-factor, 1));
+  line-height: var(--line-height, 1.5);
+  letter-spacing: var(--letter-spacing, 0);
+}
+
+.dyslexia-font {
+  font-family: 'OpenDyslexic', sans-serif;
+}
+
+/* Apply settings to all text elements */
+body,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+textarea,
+select {
+  font-size: calc(1rem * var(--font-scale-factor, 1));
+  line-height: var(--line-height, 1.5);
+  letter-spacing: var(--letter-spacing, 0);
+}
+
+/* Dyslexia font classes */
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('/fonts/OpenDyslexic-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('/fonts/OpenDyslexic-Bold.otf') format('opentype');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('/fonts/OpenDyslexic-Italic.otf') format('opentype');
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'OpenDyslexic';
+  src: url('/fonts/OpenDyslexic-BoldItalic.otf') format('opentype');
+  font-weight: bold;
+  font-style: italic;
+}
+
+:root {
+  --accessibility-font-size: 100%;
+  --accessibility-letter-spacing: 0em;
+  --accessibility-line-height: 1.5;
+  --accessibility-contrast: 1;
+}
+
+body {
+  font-size: var(--accessibility-font-size);
+  letter-spacing: var(--accessibility-letter-spacing);
+  line-height: var(--accessibility-line-height);
+  filter: contrast(var(--accessibility-contrast));
+}
+
+/* styles/globals.css */
+:root {
+  --voice-indicator-color: #10B981; /* Default green */
+}
+
+body.voice-full {
+  --voice-indicator-color: #3B82F6;
+}
+
+body.voice-assisted {
+  --voice-indicator-color: #10B981;
+}
+
+body.voice-minimal {
+  --voice-indicator-color: #F59E0B;
+}
+
+body.voice-off {
+  --voice-indicator-color: #6B7280;
+}
+
+/* styles/globals.css */
+body.cognitive-simplify-ui {
+  .non-essential { display: none !important; }
+  .complex-element { transform: scale(0.95); opacity: 0.9; }
+}
+
+body.cognitive-reduce-motion {
+  *, *::before, *::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body.cognitive-focus-mode {
+  .content-section:not(.focus-highlight) {
+    opacity: 0.6;
+    filter: blur(1px);
+    transition: all 0.3s ease;
+  }
+  
+  .content-section.focus-highlight {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  }
+}
+
+body.cognitive-content-chunking {
+  .content-chunk {
+    display: block;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .chunk-hidden { display: none; }
+}
+
+body.cognitive-voice-assist {
+  .voice-prompt {
+    display: block;
+    animation: gentlePulse 2s infinite;
+  }
+}
+
+body.cognitive-timeout-protection {
+  .timeout-counter {
+    animation-play-state: paused !important;
+  }
+}
+
+@keyframes gentlePulse {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+/* styles/globals.css */
+@keyframes gentlePulse {
+  0% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0.8; transform: scale(1); }
+}
+
+@keyframes calmBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* styles/globals.css */
+@keyframes poeticPulse {
+  0% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.01); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.95; }
+}
+
+@keyframes darkTrawl {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.dark-trawl-bg {
+  background: linear-gradient(270deg, #0f172a, #1e293b, #0f172a);
+  background-size: 200% 200%;
+  animation: darkTrawl 8s ease infinite;
+}
+
+/* styles/globals.css */
+@keyframes pulse {
+  0% { opacity: 0.2; }
+  50% { opacity: 0.4; }
+  100% { opacity: 0.2; }
+}
+
+@keyframes stabilize {
+  0% { background-color: #0f172a; }
+  50% { background-color: #1e293b; }
+  100% { background-color: #0f172a; }
+}
+
+.stabilizing {
+  animation: stabilize 3s infinite;
+}
+
+/* styles/globals.css */
+@keyframes tartanPulse {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+.tartan-bg {
+  background-image: 
+    linear-gradient(45deg, #006400 25%, transparent 25%),
+    linear-gradient(-45deg, #006400 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #006400 75%),
+    linear-gradient(-45deg, transparent 75%, #006400 75%);
+  background-size: 20px 20px;
+  background-color: #0a540a;
+  animation: tartanPulse 20s linear infinite;
+}
+
+@keyframes highlandFade {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+.highland-text {
+  animation: highlandFade 3s ease-in-out infinite;
+}
+
+/* styles/globals.css */
+.map-trail {
+  transition: all 0.5s ease;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+@keyframes trailPulse {
+  0% { opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { opacity: 0.8; }
+}
+
+.animate-trail {
+  animation: trailPulse 3s ease-in-out infinite;
+}
+
+.map-marker {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  z-index: 10;
+}
+
+.map-marker:hover {
+  transform: scale(1.15);
+  z-index: 20;
+}
+
+.map-marker.active {
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), 0 0 0 6px currentColor;
+}
+
+/* Add to your global CSS */
+.text-shadow-gentle {
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.text-shadow-pulse {
+  animation: pulseShadow 1.5s ease-in-out;
+}
+
+@keyframes pulseShadow {
+  0% { text-shadow: 0 0 0 rgba(255,255,255,0.3); }
+  50% { text-shadow: 0 0 20px rgba(255,255,255,0.8); }
+  100% { text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+}
+
+/* Add to your global CSS */
+@keyframes resonance-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(66, 153, 225, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(66, 153, 225, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(66, 153, 225, 0); }
+}
+
+.animate-resonance-pulse {
+  animation: resonance-pulse 1.5s ease-in-out;
+}
+
+/* Add to your global CSS */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes resonance-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(66, 153, 225, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(66, 153, 225, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(66, 153, 225, 0); }
+}
+
+.feature-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-resonance-pulse {
+  animation: resonance-pulse 1.5s ease-in-out;
+}

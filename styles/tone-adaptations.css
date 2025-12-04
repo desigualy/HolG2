@@ -1,0 +1,47 @@
+/* Base tone variables */
+:root {
+  --line-height: 1.6;
+  --paragraph-spacing: 1.8rem;
+  --max-sentence-length: 20;
+}
+
+/* Tone-sensitive elements */
+.tone-sensitive {
+  line-height: var(--line-height);
+  margin-bottom: var(--paragraph-spacing);
+  max-width: calc(var(--max-sentence-length) * 1ch);
+}
+
+/* Dyslexia mode */
+.dyslexia-font {
+  font-family: 'OpenDyslexic', sans-serif;
+  letter-spacing: 0.05em;
+  word-spacing: 0.1em;
+}
+
+/* Calm protocol */
+.calm-protocol-active {
+  --line-height: 1.8;
+  --paragraph-spacing: 2.2rem;
+  --max-sentence-length: 15;
+  
+  animation: none !important;
+  transition: none !important;
+}
+
+.calm-protocol-active * {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Critical fallback */
+.critical-fallback-tone {
+  --line-height: 2.0;
+  --paragraph-spacing: 2.5rem;
+  --max-sentence-length: 12;
+  
+  font-family: sans-serif;
+  font-weight: normal;
+  color: #333;
+  background: #fff;
+}

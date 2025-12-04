@@ -1,0 +1,48 @@
+/* Simplified UI */
+.simplified-ui .secondary-content {
+  display: none;
+}
+
+.simplified-ui .primary-content {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Dyslexia Mode */
+.dyslexia-mode body {
+  font-family: 'OpenDyslexic', sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+}
+
+.dyslexia-mode .content-block {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Slow Pacing */
+.slow-pacing .animated-element {
+  animation-duration: 1.5s !important;
+  transition-duration: 0.8s !important;
+}
+
+.slow-pacing .voice-response {
+  speech-rate: x-slow;
+}
+
+/* Calm Protocol */
+.calm-protocol-active {
+  --color-primary: #4a6fa5;
+  --color-secondary: #7f9fb6;
+  --color-accent: #c0d6df;
+}
+
+.calm-protocol-active .notification {
+  animation: gentle-pulse 4s infinite;
+}
+
+@keyframes gentle-pulse {
+  0% { opacity: 0.95; }
+  50% { opacity: 0.8; }
+  100% { opacity: 0.95; }
+}

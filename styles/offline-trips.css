@@ -1,0 +1,252 @@
+/* styles/offline-trips.css */
+.calm-container {
+  --soft-edge: 12px;
+  --gentle-spacing: 1.2rem;
+  --resonance-hue: 240;
+  
+  padding: var(--gentle-spacing);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.calm-intro {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+  color: hsl(var(--resonance-hue), 30%, 30%);
+  text-align: center;
+}
+
+.voice-guidance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  padding: 1.2rem;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  text-align: center;
+}
+
+.voice-prompt {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.offline-context {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding: 0.8rem;
+  background: hsl(var(--resonance-hue), 50%, 96%);
+  border-radius: var(--soft-edge);
+  font-size: 0.9rem;
+}
+
+.last-sync {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.resonance-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.offline-trips-container {
+  background: white;
+  border-radius: var(--soft-edge);
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.trip-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-filter {
+  flex: 1;
+  min-width: 250px;
+}
+
+.calm-input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid hsl(var(--resonance-hue), 50%, 85%);
+  border-radius: calc(var(--soft-edge) / 2);
+  font-size: 1rem;
+  background: white;
+}
+
+.sort-options {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.calm-select {
+  padding: 0.8rem;
+  border: 1px solid hsl(var(--resonance-hue), 50%, 85%);
+  border-radius: calc(var(--soft-edge) / 2);
+  background: white;
+}
+
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.trip-card {
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  border-left: 4px solid hsl(var(--resonance-hue), 60%, 70%);
+}
+
+.trip-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.trip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.trip-title {
+  margin: 0;
+  font-size: 1.2rem;
+  color: hsl(var(--resonance-hue), 40%, 25%);
+  flex: 1;
+}
+
+.trip-resonance {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.trip-meta {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.trip-duration, .trip-date {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-label {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.trip-description {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+  color: hsl(var(--resonance-hue), 30%, 25%);
+}
+
+.calm-button.small {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+}
+
+.offline-nav {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.calm-button.secondary {
+  background: transparent;
+  color: hsl(var(--resonance-hue), 40%, 40%);
+  border: 1px solid currentColor;
+}
+
+.calm-button.secondary:hover {
+  background: hsl(var(--resonance-hue), 50%, 95%);
+}
+
+.cart-elle-container {
+  height: 150px;
+  border-radius: var(--soft-edge);
+  overflow: hidden;
+  background: hsl(var(--resonance-hue), 50%, 95%);
+  margin-top: 2rem;
+}
+
+.calm-loading, .calm-empty, .calm-empty-filter {
+  padding: 2rem;
+  text-align: center;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+}
+
+.calm-empty h3 {
+  margin-top: 0;
+}
+
+.calm-suggestion {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Reduced motion alternatives */
+@media (prefers-reduced-motion) {
+  .trip-card {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* Cognitive load reduction */
+@media (max-cognitive-load: high) {
+  .trip-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .trip-controls {
+    flex-direction: column;
+  }
+  
+  .offline-nav {
+    flex-direction: column;
+  }
+  
+  .offline-context {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  
+  .cart-elle-container {
+    display: none;
+  }
+  
+  .voice-guidance {
+    padding: 1rem;
+  }
+  
+  .trip-description {
+    display: none;
+  }
+}

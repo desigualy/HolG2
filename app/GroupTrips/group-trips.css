@@ -1,0 +1,226 @@
+/* Basic layout and spacing for GroupTrips pages */
+.group-trips-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.match-step,
+.form-step {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.step-title {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.step-guidance {
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+  color: #444;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.soft-input,
+.soft-textarea,
+.feature-checkbox {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  font-size: 0.95rem;
+}
+
+.soft-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.radio-group,
+.radio-group-vertical {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.radio-group-vertical {
+  flex-direction: column;
+}
+
+.radio-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.radio-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.radio-label {
+  font-weight: 500;
+}
+
+.radio-desc {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.resonance-selector {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.resonance-option {
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.15s ease;
+}
+
+.resonance-option.active,
+.resonance-option.selected {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.match-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.no-results-card {
+  margin-top: 1.25rem;
+}
+
+.no-results-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.primary-button {
+  background: #2563eb;
+  color: white;
+}
+
+.secondary-button {
+  background: rgba(15, 23, 42, 0.05);
+  color: #0f172a;
+}
+
+.accessibility-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.feature-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.soft-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.05);
+  font-size: 0.85rem;
+}
+
+.tag-remove {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.error-message {
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: #b91c1c;
+}
+
+.gentle-note {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.review-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.review-group {
+  background: rgba(248, 250, 252, 0.9);
+  border-radius: 0.75rem;
+  padding: 0.9rem;
+}
+
+.review-title {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.review-item {
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.review-label {
+  font-weight: 500;
+  margin-right: 0.2rem;
+}
+
+.matching-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.calm-list {
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .group-trips-container {
+    padding: 1rem 0.75rem;
+  }
+}

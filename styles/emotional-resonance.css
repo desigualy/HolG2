@@ -1,0 +1,307 @@
+/* EMOTIONAL RESONANCE CORE - Neurodiverse Safe v1.7 */
+/* Licensed under Pantheon Resonance License (PRL) */
+
+/**
+ * SAFETY PROTOCOLS
+ * 1. All visual shifts respect WCAG 2.1 AA contrast ratios
+ * 2. No state changes faster than 400ms
+ * 3. Maximum brightness variance: 15%
+ * 4. Saturation capped at 85% for high-attention states
+ * 5. Emotional transitions always include visual + non-visual cues
+ */
+
+/* ----------------------------
+   RESONANCE PALETTE
+   ---------------------------- */
+:root {
+  /* Base emotional resonance */
+  --resonance-calm: 210, 85%, 92%;
+  --resonance-content: 150, 70%, 85%;
+  --resonance-alert: 40, 100%, 85%;
+  --resonance-fatigue: 260, 30%, 85%;
+  --resonance-overload: 0, 70%, 85%;
+  
+  /* Oracle resonance levels */
+  --oracle-alpha: hsla(200, 15%, 50%, 0.03);
+  --oracle-beta: hsla(180, 25%, 55%, 0.07);
+  --oracle-gamma: hsla(160, 35%, 60%, 0.1);
+  
+  /* Transition curves */
+  --resonance-easing: cubic-bezier(0.28, 0.62, 0.35, 0.95);
+  --state-transition: 450ms;
+}
+
+/* ----------------------------
+   CORE RESONANCE STATES
+   ---------------------------- */
+.resonance-calm {
+  --resonance-bg: hsl(var(--resonance-calm));
+  --resonance-border: hsl(210, 50%, 80%);
+  --resonance-text: hsl(210, 50%, 30%);
+  --resonance-icon: hsl(210, 70%, 50%);
+}
+
+.resonance-content {
+  --resonance-bg: hsl(var(--resonance-content));
+  --resonance-border: hsl(150, 40%, 70%);
+  --resonance-text: hsl(150, 40%, 25%);
+  --resonance-icon: hsl(150, 60%, 40%);
+}
+
+.resonance-alert {
+  --resonance-bg: hsl(var(--resonance-alert));
+  --resonance-border: hsl(40, 80%, 75%);
+  --resonance-text: hsl(40, 80%, 30%);
+  --resonance-icon: hsl(40, 100%, 45%);
+}
+
+.resonance-fatigue {
+  --resonance-bg: hsl(var(--resonance-fatigue));
+  --resonance-border: hsl(260, 25%, 75%);
+  --resonance-text: hsl(260, 25%, 30%);
+  --resonance-icon: hsl(260, 45%, 50%);
+}
+
+.resonance-overload {
+  --resonance-bg: hsl(var(--resonance-overload));
+  --resonance-border: hsl(0, 60%, 80%);
+  --resonance-text: hsl(0, 60%, 30%);
+  --resonance-icon: hsl(0, 80%, 45%);
+  
+  /* Visual simplification triggers */
+  --resonance-padding-reduction: 0.5rem;
+  --element-border-radius: 8px;
+}
+
+/* ----------------------------
+   RESONANCE APPLICATIONS
+   ---------------------------- */
+.resonance-state {
+  background-color: var(--resonance-bg);
+  color: var(--resonance-text);
+  border-color: var(--resonance-border);
+  transition: 
+    background-color var(--state-transition) var(--resonance-easing),
+    border-color var(--state-transition) var(--resonance-easing),
+    color var(--state-transition) var(--resonance-easing);
+}
+
+.resonance-state .icon {
+  fill: var(--resonance-icon);
+  stroke: var(--resonance-icon);
+}
+
+.resonance-state input,
+.resonance-state textarea,
+.resonance-state select {
+  background-color: hsla(0, 0%, 100%, 0.7);
+  border-color: var(--resonance-border);
+}
+
+/* ----------------------------
+   ORACLE RESONANCE GRID
+   ---------------------------- */
+.oracle-resonance {
+  position: relative;
+  overflow: hidden;
+}
+
+.oracle-resonance::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    linear-gradient(90deg, var(--oracle-alpha) 1px, transparent 1px),
+    linear-gradient(180deg, var(--oracle-alpha) 1px, transparent 1px);
+  background-size: 20px 20px;
+  animation: resonance-drift 120s linear infinite;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  z-index: -1;
+}
+
+.oracle-resonance.active-alpha::before {
+  opacity: 0.5;
+  background-image: 
+    linear-gradient(90deg, var(--oracle-alpha) 1px, transparent 1px),
+    linear-gradient(180deg, var(--oracle-alpha) 1px, transparent 1px);
+}
+
+.oracle-resonance.active-beta::before {
+  opacity: 0.7;
+  background-image: 
+    linear-gradient(90deg, var(--oracle-beta) 1px, transparent 1px),
+    linear-gradient(180deg, var(--oracle-beta) 1px, transparent 1px);
+}
+
+.oracle-resonance.active-gamma::before {
+  opacity: 0.9;
+  background-image: 
+    linear-gradient(90deg, var(--oracle-gamma) 1px, transparent 1px),
+    linear-gradient(180deg, var(--oracle-gamma) 1px, transparent 1px);
+}
+
+@keyframes resonance-drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+/* ----------------------------
+   AGENT-SPECIFIC RESONANCE
+   ---------------------------- */
+/* Ch@ voice presence indicator */
+.chat-presence {
+  position: relative;
+}
+
+.chat-presence::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--resonance-icon);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: 
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.chat-presence.active::after {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--resonance-icon) 30%, transparent);
+}
+
+/* CartElle's emotional overlay */
+.cartelle-emotion-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-blend-mode: soft-light;
+  opacity: 0.15;
+  transition: opacity 1.2s ease;
+}
+
+/* Troll detection resonance */
+.troll-detected {
+  position: relative;
+  overflow: hidden;
+}
+
+.troll-detected::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    hsla(0, 80%, 50%, 0.1) 10px,
+    hsla(0, 80%, 50%, 0.1) 20px
+  );
+  animation: troll-alert-pulse 3s ease infinite;
+  z-index: 1;
+}
+
+@keyframes troll-alert-pulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.35; }
+}
+
+/* ----------------------------
+   SAFETY CONTROLS
+   ---------------------------- */
+/* Cognitive load reduction */
+.cognitive-reduction .resonance-state {
+  background-color: hsl(0, 0%, 98%) !important;
+  color: hsl(0, 0%, 30%) !important;
+  border-color: hsl(0, 0%, 90%) !important;
+}
+
+.cognitive-reduction .resonance-state .icon {
+  fill: hsl(210, 80%, 50%) !important;
+  stroke: hsl(210, 80%, 50%) !important;
+}
+
+/* Dyslexia overrides */
+[data-dyslexia-mode="true"] .resonance-state {
+  background-image: none !important;
+}
+
+[data-dyslexia-mode="true"] .oracle-resonance::before {
+  animation: none !important;
+  opacity: 0.1 !important;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  .resonance-state {
+    transition: none !important;
+  }
+  
+  .oracle-resonance::before {
+    animation: none !important;
+  }
+  
+  .chat-presence::after {
+    transition: none !important;
+  }
+}
+
+/* ----------------------------
+   HE@L MONITOR VISUALS
+   ---------------------------- */
+.heal-monitor {
+  position: relative;
+  border-left: 3px solid transparent;
+  transition: border-color 0.8s ease;
+}
+
+.heal-monitor.stable {
+  border-left-color: hsl(150, 70%, 50%);
+}
+
+.heal-monitor.elevated {
+  border-left-color: hsl(40, 100%, 50%);
+}
+
+.heal-monitor.critical {
+  border-left-color: hsl(0, 80%, 55%);
+}
+
+.heal-status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: hsl(150, 70%, 50%);
+  transition: 
+    background-color 0.6s ease,
+    transform 0.4s ease;
+}
+
+.heal-monitor.elevated .heal-status-indicator {
+  background-color: hsl(40, 100%, 50%);
+  animation: heal-pulse 2s ease infinite;
+}
+
+.heal-monitor.critical .heal-status-indicator {
+  background-color: hsl(0, 80%, 55%);
+  animation: heal-pulse 1.2s ease infinite;
+}
+
+@keyframes heal-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.8; }
+}

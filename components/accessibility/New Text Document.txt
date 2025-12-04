@@ -1,0 +1,2 @@
+This file was previously empty.
+It is now a small note explaining that accessibility helpers live in this folder.

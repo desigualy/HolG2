@@ -1,0 +1,204 @@
+/* styles/mobile-tips.css */
+.calm-container {
+  --soft-edge: 12px;
+  --gentle-spacing: 1.2rem;
+  --resonance-hue: 260;
+  
+  padding: var(--gentle-spacing);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.calm-intro {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+  color: hsl(var(--resonance-hue), 30%, 30%);
+  text-align: center;
+}
+
+.voice-guidance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  padding: 1.2rem;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  text-align: center;
+}
+
+.voice-prompt {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.mobile-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.tip-card {
+  background: white;
+  border-radius: var(--soft-edge);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.tip-card.expanded {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.tip-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem;
+  width: 100%;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.tip-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.tip-title {
+  margin: 0;
+  flex: 1;
+  font-size: 1.2rem;
+  color: hsl(var(--resonance-hue), 40%, 25%);
+}
+
+.tip-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: hsl(var(--resonance-hue), 50%, 90%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.tip-content {
+  padding: 1.5rem;
+}
+
+.tip-description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 1.2rem;
+  color: hsl(var(--resonance-hue), 30%, 25%);
+}
+
+.tip-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.step {
+  display: flex;
+  gap: 1rem;
+}
+
+.step-number {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: hsl(var(--resonance-hue), 50%, 90%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.step-text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.tip-note {
+  padding: 1rem;
+  background: hsl(50, 80%, 95%);
+  border-radius: calc(var(--soft-edge) / 2);
+  display: flex;
+  gap: 0.8rem;
+  font-style: italic;
+}
+
+.cart-elle-container {
+  height: 200px;
+  border-radius: var(--soft-edge);
+  overflow: hidden;
+  background: hsl(var(--resonance-hue), 50%, 95%);
+  margin-top: 2rem;
+}
+
+.calm-error {
+  padding: 2rem;
+  background: hsl(0, 50%, 95%);
+  border-radius: var(--soft-edge);
+  border-left: 4px solid hsl(0, 60%, 50%);
+  text-align: center;
+  margin: 1rem 0;
+}
+
+/* Animation for tip cards */
+.tip-card {
+  transform: translateY(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tip-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Reduced motion alternatives */
+@media (prefers-reduced-motion) {
+  .tip-card {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* Cognitive load reduction */
+@media (max-cognitive-load: high) {
+  .mobile-tips-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tip-header {
+    padding: 1rem;
+  }
+  
+  .tip-content {
+    padding: 1rem;
+  }
+  
+  .tip-steps {
+    gap: 0.8rem;
+  }
+  
+  .step {
+    gap: 0.8rem;
+  }
+  
+  .cart-elle-container {
+    display: none;
+  }
+  
+  .voice-guidance {
+    padding: 1rem;
+  }
+}

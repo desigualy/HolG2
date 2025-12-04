@@ -1,0 +1,272 @@
+/* styles/offline-home.css */
+.calm-container {
+  --soft-edge: 12px;
+  --gentle-spacing: 1.2rem;
+  --resonance-hue: 200;
+  
+  padding: var(--gentle-spacing);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.calm-intro {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+  color: hsl(var(--resonance-hue), 30%, 30%);
+  text-align: center;
+}
+
+.voice-guidance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  padding: 1.2rem;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  text-align: center;
+}
+
+.voice-prompt {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.offline-status {
+  background: white;
+  border-radius: var(--soft-edge);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.status-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.status-icon {
+  font-size: 2rem;
+}
+
+.status-title {
+  font-size: 1.3rem;
+  margin: 0;
+  color: hsl(var(--resonance-hue), 40%, 25%);
+}
+
+.status-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.status-label {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.status-value {
+  font-weight: 500;
+}
+
+.status-message {
+  padding: 1rem;
+  background: hsl(50, 80%, 95%);
+  border-radius: calc(var(--soft-edge) / 2);
+  font-style: italic;
+  text-align: center;
+}
+
+.offline-journeys {
+  margin: 2.5rem 0;
+}
+
+.calm-note {
+  text-align: center;
+  margin-bottom: 1.2rem;
+  opacity: 0.8;
+}
+
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.journey-card {
+  background: white;
+  border-radius: var(--soft-edge);
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid hsl(var(--resonance-hue), 60%, 70%);
+}
+
+.journey-title {
+  font-size: 1.2rem;
+  margin: 0 0 0.8rem 0;
+  color: hsl(var(--resonance-hue), 40%, 25%);
+}
+
+.journey-meta {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.calm-link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: hsl(var(--resonance-hue), 50%, 40%);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.calm-link:hover {
+  color: hsl(var(--resonance-hue), 50%, 30%);
+  text-decoration: underline;
+}
+
+.offline-guides {
+  margin: 2.5rem 0;
+}
+
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.guide-card {
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.guide-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.guide-title {
+  font-size: 1.1rem;
+  margin: 0 0 0.8rem 0;
+  color: hsl(var(--resonance-hue), 40%, 25%);
+}
+
+.guide-desc {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.offline-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.calm-button {
+  padding: 1rem;
+  border-radius: var(--soft-edge);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  border: none;
+}
+
+.calm-button.secondary {
+  background: transparent;
+  color: hsl(var(--resonance-hue), 40%, 40%);
+  border: 1px solid currentColor;
+}
+
+.calm-button.secondary:hover {
+  background: hsl(var(--resonance-hue), 50%, 95%);
+}
+
+.resonance-assurance {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.2rem;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  margin-top: 2rem;
+  font-size: 0.95rem;
+}
+
+.cart-elle-container {
+  height: 150px;
+  border-radius: var(--soft-edge);
+  overflow: hidden;
+  background: hsl(var(--resonance-hue), 50%, 95%);
+  margin-top: 2rem;
+}
+
+.calm-loading, .calm-empty {
+  padding: 2rem;
+  text-align: center;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  font-style: italic;
+}
+
+/* Reduced motion alternatives */
+@media (prefers-reduced-motion) {
+  .calm-button {
+    transition: none;
+  }
+}
+
+/* Cognitive load reduction */
+@media (max-cognitive-load: high) {
+  .guide-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .journey-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .offline-actions {
+    grid-template-columns: 1fr;
+  }
+  
+  .status-details {
+    grid-template-columns: 1fr;
+  }
+  
+  .resonance-assurance {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  
+  .cart-elle-container {
+    display: none;
+  }
+  
+  .voice-guidance {
+    padding: 1rem;
+  }
+}

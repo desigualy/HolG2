@@ -1,0 +1,274 @@
+/* styles/itinerary-edit.css */
+.calm-container {
+  --soft-edge: 12px;
+  --gentle-spacing: 1.2rem;
+  --resonance-hue: 180;
+  
+  padding: var(--gentle-spacing);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.journey-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.journey-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+.voice-guidance {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+  padding: 1rem;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+}
+
+.voice-prompt {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+}
+
+.itinerary-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.calm-label {
+  font-weight: 500;
+  color: hsl(var(--resonance-hue), 40%, 25%);
+}
+
+.calm-input, .calm-textarea {
+  padding: 0.8rem;
+  border: 1px solid hsl(var(--resonance-hue), 50%, 85%);
+  border-radius: calc(var(--soft-edge) / 2);
+  font-size: 1rem;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.calm-textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.calm-input:focus, .calm-textarea:focus {
+  outline: none;
+  border-color: hsl(var(--resonance-hue), 60%, 60%);
+  box-shadow: 0 0 0 3px hsla(var(--resonance-hue), 60%, 60%, 0.1);
+}
+
+.date-range {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.days-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.day-card {
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  padding: 1.5rem;
+}
+
+.day-title {
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+  color: hsl(var(--resonance-hue), 40%, 30%);
+}
+
+.activities-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1.2rem;
+}
+
+.activity-card {
+  background: white;
+  border-radius: var(--soft-edge);
+  padding: 1.2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.activity-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.remove-button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: hsl(0, 60%, 50%);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.remove-button:hover {
+  background: hsl(0, 50%, 95%);
+}
+
+.activity-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form-group.small .calm-input {
+  padding: 0.6rem;
+}
+
+.add-activity-button {
+  background: hsl(var(--resonance-hue), 50%, 90%);
+  color: hsl(var(--resonance-hue), 40%, 30%);
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 100px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+.add-activity-button:hover {
+  background: hsl(var(--resonance-hue), 50%, 85%);
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid hsl(var(--resonance-hue), 50%, 90%);
+}
+
+.calm-button {
+  background: hsl(var(--resonance-hue), 60%, 50%);
+  color: white;
+  border: none;
+  padding: 0.9rem 1.8rem;
+  border-radius: 100px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.calm-button.secondary {
+  background: transparent;
+  color: hsl(var(--resonance-hue), 40%, 40%);
+  border: 1px solid currentColor;
+}
+
+.calm-button:hover {
+  background: hsl(var(--resonance-hue), 60%, 40%);
+}
+
+.calm-button.secondary:hover {
+  background: hsl(var(--resonance-hue), 50%, 95%);
+}
+
+.trav-elle-suggestions {
+  background: hsl(50, 80%, 95%);
+  border-radius: var(--soft-edge);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.suggestion-title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.2rem;
+  color: hsl(40, 40%, 30%);
+  margin-bottom: 1rem;
+}
+
+.suggestion-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.suggestion-item {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid hsl(50, 50%, 85%);
+  font-style: italic;
+  color: hsl(40, 40%, 25%);
+}
+
+.suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.cart-elle-container {
+  height: 300px;
+  border-radius: var(--soft-edge);
+  overflow: hidden;
+  background: hsl(var(--resonance-hue), 50%, 95%);
+}
+
+/* Reduced motion alternatives */
+@media (prefers-reduced-motion) {
+  .calm-button {
+    transition: none;
+  }
+}
+
+/* Cognitive load reduction */
+@media (max-cognitive-load: high) {
+  .editor-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .cart-elle-container {
+    height: 200px;
+  }
+  
+  .suggestion-section {
+    order: -1;
+    margin-bottom: 2rem;
+  }
+  
+  .date-range {
+    grid-template-columns: 1fr;
+  }
+  
+  .activity-meta {
+    grid-template-columns: 1fr;
+  }
+}

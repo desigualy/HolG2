@@ -1,0 +1,296 @@
+/* styles/itinerary-view.css */
+.calm-container {
+  --soft-edge: 12px;
+  --gentle-spacing: 1.2rem;
+  --resonance-hue: 200;
+  
+  padding: var(--gentle-spacing);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.journey-header {
+  margin-bottom: 2rem;
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid hsl(var(--resonance-hue), 50%, 90%);
+}
+
+.journey-subtitle {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+
+.voice-guidance {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+  padding: 1rem;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+}
+
+.voice-prompt {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.resonance-summary {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: hsl(var(--resonance-hue), 50%, 96%);
+  border-radius: var(--soft-edge);
+}
+
+.resonance-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.journey-description {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: hsl(var(--resonance-hue), 30%, 25%);
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 2rem;
+}
+
+.days-navigation {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid hsl(var(--resonance-hue), 50%, 90%);
+  scrollbar-width: thin;
+}
+
+.day-tab {
+  background: hsl(var(--resonance-hue), 50%, 95%);
+  border: none;
+  border-radius: var(--soft-edge);
+  padding: 0.8rem 1.2rem;
+  min-width: 120px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.day-tab.active {
+  background: hsl(var(--resonance-hue), 60%, 50%);
+  color: white;
+}
+
+.day-tab:hover:not(.active) {
+  background: hsl(var(--resonance-hue), 50%, 90%);
+}
+
+.day-number {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.day-title {
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.day-view {
+  background: white;
+  border-radius: var(--soft-edge);
+  padding: 1.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.day-header {
+  font-size: 1.5rem;
+  color: hsl(var(--resonance-hue), 40%, 30%);
+  margin-bottom: 0.5rem;
+}
+
+.day-date {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-bottom: 1.5rem;
+}
+
+.activities-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.activity-card {
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-left: 4px solid hsl(var(--resonance-hue), 60%, 70%);
+}
+
+.activity-card.expanded {
+  background: white;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.activity-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+}
+
+.activity-time {
+  grid-row: 1;
+  grid-column: 1;
+  font-weight: 500;
+  color: hsl(var(--resonance-hue), 40%, 40%);
+}
+
+.activity-title {
+  grid-row: 1;
+  grid-column: 2;
+  margin: 0;
+  font-size: 1.2rem;
+  color: hsl(var(--resonance-hue), 40%, 25%);
+}
+
+.activity-location {
+  grid-row: 2;
+  grid-column: 1 / span 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-top: 0.3rem;
+}
+
+.activity-details {
+  margin-top: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid hsl(var(--resonance-hue), 50%, 90%);
+}
+
+.activity-description {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.emotional-note {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding: 1rem;
+  background: hsl(50, 80%, 95%);
+  border-radius: calc(var(--soft-edge) / 2);
+  margin-bottom: 1rem;
+}
+
+.emotional-note p {
+  margin: 0;
+  font-style: italic;
+}
+
+.activity-image {
+  position: relative;
+  height: 200px;
+  border-radius: calc(var(--soft-edge) / 2);
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.calm-image {
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.cart-elle-container {
+  height: 300px;
+  border-radius: var(--soft-edge);
+  overflow: hidden;
+  background: hsl(var(--resonance-hue), 50%, 95%);
+  margin-bottom: 1.5rem;
+}
+
+.journey-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.calm-button {
+  flex: 1;
+  padding: 0.9rem;
+  border-radius: var(--soft-edge);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  text-align: center;
+  border: none;
+}
+
+.calm-button.secondary {
+  background: transparent;
+  color: hsl(var(--resonance-hue), 40%, 40%);
+  border: 1px solid currentColor;
+}
+
+.calm-button.secondary:hover {
+  background: hsl(var(--resonance-hue), 50%, 95%);
+}
+
+/* Reduced motion alternatives */
+@media (prefers-reduced-motion) {
+  .activity-card,
+  .day-tab,
+  .calm-image {
+    transition: none;
+  }
+}
+
+/* Cognitive load reduction */
+@media (max-cognitive-load: high) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .resonance-summary {
+    padding: 1rem;
+  }
+  
+  .journey-description {
+    font-size: 1rem;
+  }
+  
+  .activity-details {
+    display: none;
+  }
+  
+  .activity-title {
+    font-size: 1rem;
+  }
+  
+  .cart-elle-container {
+    height: 200px;
+  }
+  
+  .journey-actions {
+    flex-direction: column;
+  }
+}

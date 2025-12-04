@@ -1,0 +1,136 @@
+.miss-triv-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  max-width: 500px;
+  width: 90%;
+  z-index: 2000;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+  font-family: var(--font-dyslexia);
+}
+
+/* Voice mode adjustments */
+.miss-triv-container.voice-mode {
+  width: 100%;
+  max-width: 600px;
+  right: 50%;
+  transform: translateX(50%);
+}
+
+.triv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(175, 150, 130, 0.2);
+}
+
+.close-triv {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #7a6a5a;
+  transition: color 0.3s ease;
+  border-radius: 50%;
+  
+  &:hover {
+    color: #5e4c3d;
+    background: rgba(175, 150, 130, 0.1);
+  }
+  
+  &:focus {
+    outline: 2px solid #d4a86c;
+  }
+}
+
+.triv-content {
+  padding: 1.5rem 0;
+  line-height: 1.7;
+  font-size: 1.1rem;
+  color: #3a2e2a;
+  
+  p {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.triv-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.triv-action-button {
+  background: rgba(175, 150, 130, 0.15);
+  border: 1px solid #a9927e;
+  color: #5e4c3d;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  font-size: 1rem;
+  
+  &:hover {
+    background: rgba(175, 150, 130, 0.25);
+  }
+  
+  &:focus {
+    outline: 2px solid #d4a86c;
+  }
+}
+
+.triv-footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(175, 150, 130, 0.15);
+  color: #7a6a5a;
+  font-size: 0.85rem;
+}
+
+.speaking-indicator {
+  display: flex;
+  align-items: center;
+  
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: #d4a86c;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    animation: pulse 1.5s infinite;
+  }
+}
+
+@keyframes pulse {
+  0% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+  100% { opacity: 0.4; transform: scale(1); }
+}
+
+/* Emergency styling */
+.miss-triv-container.emergency {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  bottom: auto;
+  right: auto;
+  width: 90%;
+  max-width: 600px;
+  z-index: 10000;
+  background: rgba(255, 253, 251, 0.98);
+  box-shadow: 0 0 0 100vmax rgba(175, 100, 80, 0.25);
+  
+  .emotional-card {
+    border: 2px solid rgba(200, 80, 60, 0.3);
+  }
+}

@@ -1,0 +1,363 @@
+/* OFFLINE SYSTEM CORE - Neurodiverse Safe v1.7 */
+/* Licensed under Pantheon Resonance License (PRL) */
+
+/**
+ * SAFETY PROTOCOLS
+ * 1. Clear, non-distressing offline indicators
+ * 2. No animations during offline state
+ * 3. Dyslexia-friendly typography
+ * 4. Cognitive load reduction triggers
+ * 5. Emotional resonance integration
+ */
+
+/* ----------------------------
+   OFFLINE FOUNDATIONS
+   ---------------------------- */
+.offline-system {
+  --offline-bg: hsl(210, 85%, 92%);
+  --offline-text: hsl(210, 50%, 30%);
+  --offline-icon: hsl(210, 70%, 50%);
+  --offline-border: hsl(210, 50%, 80%);
+  
+  --offline-padding: 2rem;
+  --offline-radius: 12px;
+  --offline-transition: 0.3s ease;
+}
+
+/* ----------------------------
+   OFFLINE INDICATOR
+   ---------------------------- */
+.offline-indicator {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border: 2px solid var(--offline-border);
+  border-radius: var(--offline-radius);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  animation: gentle-appear 0.5s ease;
+}
+
+@keyframes gentle-appear {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.offline-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--offline-icon);
+  color: white;
+}
+
+.offline-message {
+  font-weight: 500;
+  color: var(--offline-text);
+}
+
+/* ----------------------------
+   OFFLINE LAYOUT
+   ---------------------------- */
+.offline-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: var(--offline-padding);
+  text-align: center;
+}
+
+.offline-illustration {
+  max-width: 300px;
+  margin-bottom: 2rem;
+  opacity: 0.8;
+}
+
+.offline-title {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--offline-text);
+  max-width: 600px;
+}
+
+.offline-description {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: var(--offline-text);
+  max-width: 600px;
+}
+
+/* ----------------------------
+   CACHED CONTENT
+   ---------------------------- */
+.offline-content {
+  background: white;
+  border-radius: var(--offline-radius);
+  border: 2px solid var(--offline-border);
+  padding: var(--offline-padding);
+  margin-top: 2rem;
+  max-width: 800px;
+  width: 100%;
+}
+
+.offline-content-title {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: var(--offline-text);
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+/* ----------------------------
+   ACTION BUTTONS
+   ---------------------------- */
+.offline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.offline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.8rem;
+  background-color: var(--offline-icon);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 54px;
+  min-width: 180px;
+}
+
+.offline-button:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--offline-icon) 90%, black);
+}
+
+.offline-button.secondary {
+  background-color: transparent;
+  border: 2px solid var(--offline-icon);
+  color: var(--offline-icon);
+}
+
+/* ----------------------------
+   CACHED ITEMS LIST
+   ---------------------------- */
+.cached-items-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.cached-item {
+  background: var(--offline-bg);
+  border-radius: 8px;
+  padding: 1.2rem;
+  border: 1px solid var(--offline-border);
+  transition: transform var(--offline-transition);
+}
+
+.cached-item:hover {
+  transform: translateY(-3px);
+}
+
+.cached-item-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--offline-text);
+}
+
+.cached-item-meta {
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--offline-text) 60%, transparent);
+}
+
+/* ----------------------------
+   SAFETY CONTROLS
+   ---------------------------- */
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .offline-indicator {
+    animation: none;
+  }
+  
+  .cached-item:hover {
+    transform: none;
+  }
+}
+
+/* Cognitive load reduction */
+.cognitive-reduction .offline-container {
+  padding: 1.5rem;
+}
+
+.cognitive-reduction .offline-title {
+  font-size: 1.8rem;
+}
+
+.cognitive-reduction .offline-description {
+  font-size: 1.1rem;
+}
+
+.cognitive-reduction .cached-items-list {
+  grid-template-columns: 1fr;
+}
+
+/* Dyslexia overrides */
+[data-dyslexia-mode="true"] .offline-title {
+  font-size: 2rem;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+[data-dyslexia-mode="true"] .offline-description {
+  font-size: 1.3rem;
+  line-height: 1.8;
+}
+
+[data-dyslexia-mode="true"] .offline-button {
+  min-width: 200px;
+  font-size: 1.2rem;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+  .offline-indicator {
+    border: 3px solid black;
+    background: white;
+  }
+  
+  .offline-icon {
+    background: black;
+    color: white;
+  }
+  
+  .cached-item {
+    border: 3px solid black;
+  }
+}
+
+/* Oracle resonance integration */
+.oracle-offline .offline-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.oracle-offline .offline-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    linear-gradient(90deg, var(--oracle-alpha) 1px, transparent 1px),
+    linear-gradient(180deg, var(--oracle-alpha) 1px, transparent 1px);
+  background-size: 25px 25px;
+  animation: resonance-drift 120s linear infinite;
+  opacity: 0.05;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes resonance-drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+/* ----------------------------
+   CONNECTION STATUS
+   ---------------------------- */
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.connection-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: hsl(0, 70%, 50%);
+}
+
+.connection-dot.connected {
+  background: hsl(150, 70%, 40%);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+/* ----------------------------
+   ERROR STATES
+   ---------------------------- */
+.offline-error {
+  background: hsla(0, 70%, 50%, 0.08);
+  border: 1px solid hsla(0, 70%, 50%, 0.3);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  max-width: 600px;
+  width: 100%;
+}
+
+.offline-error-icon {
+  min-width: 24px;
+  color: hsl(0, 70%, 50%);
+}
+
+/* ----------------------------
+   RESPONSIVE ADJUSTMENTS
+   ---------------------------- */
+@media (max-width: 768px) {
+  .offline-indicator {
+    width: 90%;
+    text-align: center;
+  }
+  
+  .offline-title {
+    font-size: 1.8rem;
+  }
+  
+  .offline-description {
+    font-size: 1.1rem;
+  }
+  
+  .offline-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .cached-items-list {
+    grid-template-columns: 1fr;
+  }
+}

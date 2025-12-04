@@ -1,0 +1,492 @@
+/* FORUM SYSTEM CORE - Neurodiverse Safe v1.6 */
+/* Licensed under Pantheon Resonance License (PRL) */
+
+/**
+ * SAFETY PROTOCOLS
+ * 1. No animations faster than 500ms cycles
+ * 2. Minimum 4.5:1 text contrast at all times
+ * 3. Visual separation between posts ≥ 8px
+ * 4. Troll detection indicators with non-visual cues
+ * 5. Group trip badges with clear affordances
+ */
+
+/* ----------------------------
+   FORUM FOUNDATIONS
+   ---------------------------- */
+.forum-system {
+  --forum-space: 1.4rem;
+  --post-radius: 10px;
+  --post-padding: 1.2rem;
+  --border-width: 1.5px;
+  --transition-timing: 0.35s ease;
+  
+  /* Emotional resonance */
+  --resonance-border: hsl(210, 50%, 80%);
+  --resonance-bg: hsl(210, 85%, 92%);
+  --resonance-text: hsl(210, 50%, 30%);
+  --resonance-icon: hsl(210, 70%, 50%);
+}
+
+/* ----------------------------
+   THREAD STRUCTURE
+   ---------------------------- */
+.thread-list {
+  display: grid;
+  gap: var(--forum-space);
+  list-style: none;
+  padding: 0;
+}
+
+.thread-card {
+  background: white;
+  border-radius: var(--post-radius);
+  border: var(--border-width) solid var(--resonance-border);
+  padding: var(--post-padding);
+  transition: 
+    transform var(--transition-timing),
+    box-shadow var(--transition-timing);
+  position: relative;
+}
+
+.thread-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.thread-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.thread-author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 0.8rem;
+  object-fit: cover;
+  border: 2px solid var(--resonance-border);
+}
+
+.thread-meta {
+  flex: 1;
+}
+
+.thread-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+  color: var(--resonance-text);
+}
+
+.thread-author,
+.thread-date {
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--resonance-text) 70%, transparent);
+}
+
+.thread-stats {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.thread-excerpt {
+  margin: 1rem 0;
+  line-height: 1.6;
+  color: var(--resonance-text);
+}
+
+.thread-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* ----------------------------
+   POST STRUCTURE
+   ---------------------------- */
+.post-list {
+  display: grid;
+  gap: var(--forum-space);
+}
+
+.post-card {
+  background: white;
+  border-radius: var(--post-radius);
+  border: var(--border-width) solid var(--resonance-border);
+  padding: var(--post-padding);
+  position: relative;
+}
+
+.post-card:target {
+  animation: post-highlight 2s ease;
+  border-left: 4px solid var(--resonance-icon);
+}
+
+@keyframes post-highlight {
+  0% { background-color: color-mix(in srgb, var(--resonance-icon) 15%, white); }
+  100% { background-color: white; }
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.post-author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin-right: 1rem;
+  object-fit: cover;
+  border: 2px solid var(--resonance-border);
+}
+
+.post-meta {
+  flex: 1;
+}
+
+.post-author {
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+  color: var(--resonance-text);
+}
+
+.post-date {
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--resonance-text) 60%, transparent);
+}
+
+.post-actions {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.post-content {
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+  color: var(--resonance-text);
+}
+
+.post-content p {
+  margin-bottom: 1rem;
+}
+
+.post-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--resonance-border);
+}
+
+/* ----------------------------
+   SPECIAL ELEMENTS
+   ---------------------------- */
+/* Troll detection */
+.post-card.troll-detected {
+  border: 2px solid hsl(0, 70%, 50%);
+  background-color: hsla(0, 70%, 50%, 0.03);
+  animation: troll-alert-pulse 3s ease infinite;
+}
+
+@keyframes troll-alert-pulse {
+  0%, 100% { border-color: hsl(0, 70%, 50%); }
+  50% { border-color: hsl(0, 100%, 70%); }
+}
+
+.troll-warning {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: hsl(0, 70%, 50%);
+  color: white;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Group trip badges */
+.group-trip-badge {
+  display: inline-flex;
+  align-items: center;
+  background: hsla(150, 70%, 40%, 0.1);
+  color: hsl(150, 70%, 30%);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.group-trip-badge::before {
+  content: "✈️";
+  margin-right: 0.4rem;
+}
+
+/* Sponsored trips */
+.sponsored-trip {
+  border-left: 4px solid var(--resonance-icon);
+}
+
+.sponsored-label {
+  background: hsla(40, 100%, 50%, 0.1);
+  color: hsl(40, 100%, 35%);
+}
+
+/* Oracle resonance integration */
+.oracle-resonance .post-card {
+  background-image: 
+    linear-gradient(90deg, var(--oracle-alpha) 1px, transparent 1px),
+    linear-gradient(180deg, var(--oracle-alpha) 1px, transparent 1px);
+  background-size: 25px 25px;
+  background-position: 0 0;
+}
+
+/* ----------------------------
+   FORUM CONTROLS
+   ---------------------------- */
+.forum-actions {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.5rem 0;
+}
+
+.new-post-button {
+  background: var(--resonance-icon);
+  color: white;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.new-post-button:hover {
+  background: color-mix(in srgb, var(--resonance-icon) 90%, black);
+}
+
+.sort-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* ----------------------------
+   REPLY SYSTEM
+   ---------------------------- */
+.reply-form-container {
+  margin-top: 2rem;
+  padding: var(--post-padding);
+  background: white;
+  border-radius: var(--post-radius);
+  border: var(--border-width) solid var(--resonance-border);
+}
+
+.reply-form-header {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+  color: var(--resonance-text);
+}
+
+/* Rich text editor */
+.rich-editor {
+  border: 1px solid var(--resonance-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rich-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--resonance-border);
+  background: hsla(0, 0%, 98%, 0.8);
+  gap: 0.3rem;
+}
+
+.rich-editor-content {
+  min-height: 200px;
+  padding: 1rem;
+  line-height: 1.6;
+}
+
+.rich-editor-button {
+  background: none;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rich-editor-button:hover {
+  background: hsla(210, 50%, 80%, 0.2);
+}
+
+/* ----------------------------
+   SAFETY CONTROLS
+   ---------------------------- */
+/* Cognitive load reduction */
+.cognitive-reduction .thread-card,
+.cognitive-reduction .post-card {
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-width: 2px;
+}
+
+.cognitive-reduction .thread-title,
+.cognitive-reduction .post-author {
+  font-size: 1.3rem;
+}
+
+/* Dyslexia overrides */
+[data-dyslexia-mode="true"] .post-content,
+[data-dyslexia-mode="true"] .thread-excerpt {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  letter-spacing: 0.5px;
+}
+
+[data-dyslexia-mode="true"] .thread-title {
+  font-size: 1.3rem;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .thread-card:hover {
+    transform: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  
+  .post-card:target {
+    animation: none;
+    border-left: 4px solid var(--resonance-icon);
+  }
+  
+  .post-card.troll-detected {
+    animation: none;
+  }
+}
+
+/* He@l monitor integration */
+.heal-monitor.critical .post-content {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 24px,
+    hsla(0, 70%, 90%, 0.1) 24px,
+    hsla(0, 70%, 90%, 0.1) 25px
+  );
+}
+
+/* ----------------------------
+   RESPONSIVE LAYOUT
+   ---------------------------- */
+@media (max-width: 768px) {
+  .thread-header,
+  .post-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .thread-author-avatar,
+  .post-author-avatar {
+    margin-bottom: 0.8rem;
+  }
+  
+  .forum-actions {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* ----------------------------
+   TROLL CONTAINMENT
+   ---------------------------- */
+.troll-containment {
+  position: relative;
+  overflow: hidden;
+}
+
+.troll-containment::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    hsla(0, 70%, 50%, 0.05) 10px,
+    hsla(0, 70%, 50%, 0.05) 20px
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.troll-containment-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 2px solid hsl(0, 70%, 50%);
+  text-align: center;
+  z-index: 1;
+  max-width: 80%;
+}
+
+/* ----------------------------
+   GROUP TRIP FEATURES
+   ---------------------------- */
+.group-trip-card {
+  border: 2px dashed var(--resonance-icon);
+  background: hsla(210, 85%, 92%, 0.3);
+}
+
+.group-trip-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.group-trip-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid var(--resonance-border);
+}
+
+.group-trip-stats {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.group-trip-action {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.join-trip-button {
+  background: var(--resonance-icon);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  font-weight: 500;
+}

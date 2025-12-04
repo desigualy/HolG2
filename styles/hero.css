@@ -1,0 +1,389 @@
+/* HERO SYSTEM CORE - Neurodiverse Safe v1.6 */
+/* Licensed under Pantheon Resonance License (PRL) */
+
+/**
+ * SAFETY PROTOCOLS
+ * 1. No animations faster than 500ms cycles
+ * 2. Minimum 4.5:1 text contrast against backgrounds
+ * 3. Voice controls with clear affordances
+ * 4. Cognitive load reduction triggers
+ * 5. Oracle resonance integration
+ */
+
+/* ----------------------------
+   HERO FOUNDATIONS
+   ---------------------------- */
+.hero-system {
+  --hero-padding: 3rem 1.5rem;
+  --hero-min-height: 85vh;
+  --hero-content-max-width: 720px;
+  --hero-overlay-opacity: 0.3;
+  --transition-timing: 0.4s ease;
+  
+  /* Emotional resonance */
+  --resonance-text: hsl(210, 50%, 30%);
+  --resonance-icon: hsl(210, 70%, 50%);
+}
+
+/* ----------------------------
+   HERO CONTAINER
+   ---------------------------- */
+.hero-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hero-min-height);
+  padding: var(--hero-padding);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Background overlay */
+.hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.hero-background::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(0, 0, 0, var(--hero-overlay-opacity)),
+    rgba(0, 0, 0, calc(var(--hero-overlay-opacity) * 0.7))
+  );
+  z-index: 1;
+}
+
+.hero-background img,
+.hero-background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ----------------------------
+   HERO CONTENT
+   ---------------------------- */
+.hero-content {
+  position: relative;
+  max-width: var(--hero-content-max-width);
+  width: 100%;
+  text-align: center;
+  color: white;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  animation: gentle-appear 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 0.2s;
+}
+
+.hero-subtitle {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  animation: gentle-appear 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 0.4s;
+}
+
+@keyframes gentle-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ----------------------------
+   HERO ACTIONS
+   ---------------------------- */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  animation: gentle-appear 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 0.6s;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.8rem;
+  background-color: var(--resonance-icon);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 
+    background-color var(--transition-timing),
+    transform 0.1s ease;
+  min-height: 54px;
+  min-width: 180px;
+}
+
+.hero-button:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--resonance-icon) 90%, black);
+}
+
+.hero-button:not(:disabled):active {
+  transform: translateY(2px);
+}
+
+.hero-button.secondary {
+  background-color: transparent;
+  border: 2px solid white;
+}
+
+/* ----------------------------
+   VOICE INTERFACE
+   ---------------------------- */
+.hero-voice-control {
+  margin-top: 2.5rem;
+  animation: gentle-appear 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 0.8s;
+}
+
+.voice-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--resonance-icon);
+  color: white;
+  cursor: pointer;
+  transition: background var(--transition-timing);
+  border: none;
+}
+
+.voice-trigger.active {
+  background: hsl(0, 70%, 50%);
+  animation: voice-pulse 1.5s infinite;
+}
+
+@keyframes voice-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--resonance-icon) 50%, transparent); }
+  70% { box-shadow: 0 0 0 12px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.voice-status {
+  margin-top: 0.8rem;
+  font-size: 1rem;
+  min-height: 1.5rem;
+}
+
+/* ----------------------------
+   SEARCH FORM
+   ---------------------------- */
+.hero-search-form {
+  max-width: 680px;
+  margin: 2rem auto 0;
+  animation: gentle-appear 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-delay: 0.6s;
+}
+
+.search-input-group {
+  position: relative;
+  display: flex;
+}
+
+.search-input {
+  flex: 1;
+  padding: 1.2rem 1.5rem;
+  border: none;
+  border-radius: 8px 0 0 8px;
+  font-size: 1.1rem;
+  min-height: 60px;
+}
+
+.search-button {
+  padding: 0 1.8rem;
+  background: var(--resonance-icon);
+  color: white;
+  border: none;
+  border-radius: 0 8px 8px 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.voice-search-trigger {
+  position: absolute;
+  right: 130px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: color-mix(in srgb, var(--resonance-text) 50%, transparent);
+  cursor: pointer;
+}
+
+/* ----------------------------
+   ORACLE RESONANCE INTEGRATION
+   ---------------------------- */
+.oracle-hero .hero-background::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    linear-gradient(90deg, var(--oracle-alpha) 1px, transparent 1px),
+    linear-gradient(180deg, var(--oracle-alpha) 1px, transparent 1px);
+  background-size: 30px 30px;
+  animation: resonance-drift 120s linear infinite;
+  opacity: 0.1;
+  z-index: 2;
+}
+
+@keyframes resonance-drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+/* ----------------------------
+   SAFETY CONTROLS
+   ---------------------------- */
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title,
+  .hero-subtitle,
+  .hero-actions,
+  .hero-voice-control,
+  .hero-search-form {
+    animation: none !important;
+  }
+  
+  .voice-trigger.active {
+    animation: none;
+  }
+  
+  .oracle-hero .hero-background::after {
+    animation: none;
+  }
+}
+
+/* Cognitive load reduction */
+.cognitive-reduction .hero-container {
+  --hero-min-height: 70vh;
+  --hero-overlay-opacity: 0.5;
+}
+
+.cognitive-reduction .hero-title {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.cognitive-reduction .hero-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.cognitive-reduction .hero-actions {
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Dyslexia overrides */
+[data-dyslexia-mode="true"] .hero-title {
+  font-size: 2.4rem;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+[data-dyslexia-mode="true"] .hero-subtitle {
+  font-size: 1.3rem;
+  line-height: 1.7;
+}
+
+[data-dyslexia-mode="true"] .hero-button {
+  min-width: 200px;
+  font-size: 1.2rem;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+  .hero-background::before {
+    background: rgba(0, 0, 0, 0.8) !important;
+  }
+  
+  .hero-title,
+  .hero-subtitle {
+    text-shadow: 0 0 0 3px black, 0 0 0 4px white !important;
+  }
+  
+  .hero-button {
+    border: 3px solid white !important;
+  }
+}
+
+/* ----------------------------
+   RESPONSIVE ADJUSTMENTS
+   ---------------------------- */
+@media (max-width: 768px) {
+  .hero-container {
+    --hero-min-height: 75vh;
+    --hero-padding: 2rem 1rem;
+  }
+  
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .hero-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .search-input-group {
+    flex-direction: column;
+  }
+  
+  .search-input {
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+  }
+  
+  .search-button {
+    border-radius: 8px;
+    min-height: 54px;
+  }
+  
+  .voice-search-trigger {
+    right: 1rem;
+    top: 1.1rem;
+  }
+}

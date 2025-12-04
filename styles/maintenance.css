@@ -1,0 +1,248 @@
+/* styles/maintenance.css */
+.calm-container {
+  --soft-edge: 12px;
+  --gentle-spacing: 1.2rem;
+  --resonance-hue: 240;
+  
+  padding: var(--gentle-spacing);
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.calm-intro {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 1.8rem;
+  color: hsl(var(--resonance-hue), 30%, 30%);
+  text-align: center;
+}
+
+.voice-guidance {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+  padding: 1.2rem;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  text-align: center;
+}
+
+.voice-prompt {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+.maintenance-status {
+  background: white;
+  border-radius: var(--soft-edge);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.resonance-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.progress-container {
+  height: 30px;
+  background: hsl(var(--resonance-hue), 50%, 95%);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.progress-bar {
+  height: 100%;
+  background: hsl(var(--resonance-hue), 60%, 60%);
+  transition: width 1s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 1rem;
+}
+
+.progress-text {
+  color: white;
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
+}
+
+.status-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.detail-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+}
+
+.detail-icon {
+  font-size: 1.8rem;
+  opacity: 0.8;
+}
+
+.detail-content {
+  flex: 1;
+}
+
+.detail-title {
+  font-size: 0.95rem;
+  margin: 0 0 0.3rem 0;
+  color: hsl(var(--resonance-hue), 30%, 30%);
+}
+
+.detail-value {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: hsl(var(--resonance-hue), 40%, 25%);
+}
+
+.status-message {
+  padding: 1.2rem;
+  background: hsl(50, 80%, 95%);
+  border-radius: var(--soft-edge);
+  font-style: italic;
+  text-align: center;
+}
+
+.offline-resources {
+  margin: 2rem 0;
+}
+
+.offline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.offline-card {
+  background: white;
+  border-radius: var(--soft-edge);
+  padding: 1.2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  border-left: 3px solid hsl(var(--resonance-hue), 60%, 70%);
+}
+
+.offline-title {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem 0;
+  color: hsl(var(--resonance-hue), 40%, 25%);
+}
+
+.offline-duration {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 0.8rem;
+}
+
+.maintenance-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.calm-button {
+  flex: 1;
+  padding: 1rem;
+  border-radius: var(--soft-edge);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  text-align: center;
+  border: none;
+}
+
+.calm-button.secondary {
+  background: transparent;
+  color: hsl(var(--resonance-hue), 40%, 40%);
+  border: 1px solid currentColor;
+}
+
+.calm-button.secondary:hover {
+  background: hsl(var(--resonance-hue), 50%, 95%);
+}
+
+.calm-assurance {
+  margin-top: 2rem;
+  padding: 1.2rem;
+  background: hsl(var(--resonance-hue), 50%, 97%);
+  border-radius: var(--soft-edge);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.calm-error {
+  padding: 1.5rem;
+  background: hsl(0, 50%, 95%);
+  border-radius: var(--soft-edge);
+  border-left: 4px solid hsl(0, 60%, 50%);
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.calm-empty-state {
+  padding: 1.5rem;
+  background: hsl(var(--resonance-hue), 50%, 95%);
+  border-radius: var(--soft-edge);
+  text-align: center;
+  font-style: italic;
+}
+
+/* Reduced motion alternatives */
+@media (prefers-reduced-motion) {
+  .progress-bar {
+    transition: none;
+  }
+}
+
+/* Cognitive load reduction */
+@media (max-cognitive-load: high) {
+  .status-details {
+    grid-template-columns: 1fr;
+  }
+  
+  .maintenance-actions {
+    flex-direction: column;
+  }
+  
+  .resonance-tag {
+    display: none;
+  }
+  
+  .voice-guidance {
+    padding: 0.8rem;
+  }
+  
+  .calm-intro {
+    font-size: 1rem;
+  }
+}

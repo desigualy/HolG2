@@ -1,0 +1,31 @@
+/* Group Trips shared styles placeholder
+   This file was auto-generated to satisfy imports from GroupTrips pages.
+   You can safely expand these styles as needed.
+*/
+
+.group-trips-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.match-step,
+.form-step {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.match-results,
+.accessibility-grid,
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.soft-input,
+.soft-textarea,
+.feature-checkbox {
+  font: inherit;
+}

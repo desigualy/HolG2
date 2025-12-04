@@ -1,0 +1,92 @@
+/* styles/hotel-results.css */
+.calm-container {
+  --soft-edge: 12px;
+  --gentle-spacing: 1.2rem;
+  --resonance-hue: 200;
+  
+  padding: var(--gentle-spacing);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hotel-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--gentle-spacing);
+  margin-top: 2rem;
+}
+
+.hotel-card-content {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  min-height: 220px;
+}
+
+.hotel-image-container {
+  position: relative;
+  border-radius: var(--soft-edge);
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.calm-image {
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.calm-image:hover {
+  transform: scale(1.03);
+}
+
+.price-section {
+  margin-top: auto;
+  padding-top: 0.8rem;
+}
+
+.price-value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: hsl(var(--resonance-hue), 50%, 30%);
+}
+
+.price-note {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.resonance-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.calm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: hsl(var(--resonance-hue), 50%, 95%);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Reduced motion alternatives */
+@media (prefers-reduced-motion) {
+  .calm-image {
+    transition: none;
+  }
+}
+
+/* Cognitive load reduction */
+@media (max-cognitive-load: high) {
+  .hotel-results-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hotel-description {
+    display: none;
+  }
+}

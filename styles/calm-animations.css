@@ -1,0 +1,182 @@
+/* CALM ANIMATIONS CORE - Neurodiverse Safe v1.5 */
+/* Licensed under Pantheon Resonance License (PRL) */
+
+/**
+ * SAFETY PROTOCOLS
+ * 1. All animations respect prefers-reduced-motion
+ * 2. No animation exceeds 0.3 opacity shift per frame
+ * 3. No transitions faster than 300ms
+ * 4. Pulse frequencies capped at 2Hz (500ms cycles)
+ * 5. Color shifts limited to 10% saturation variance
+ */
+
+/* ----------------------------
+   REDUCED MOTION FOUNDATION
+   ---------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ----------------------------
+   EMOTIONAL RESONANCE PALETTE
+   ---------------------------- */
+:root {
+  --calm-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --breath-duration: 3.5s;
+  --resonance-pulse: 5s;
+}
+
+/* ----------------------------
+   CORE ANIMATIONS
+   ---------------------------- */
+@keyframes gentle-appear {
+  0% { 
+    opacity: 0; 
+    transform: translateY(8px) scale(0.98);
+  }
+  100% { 
+    opacity: 1; 
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes soft-disappear {
+  0% { 
+    opacity: 1; 
+    transform: scale(1);
+  }
+  100% { 
+    opacity: 0; 
+    transform: scale(0.98);
+  }
+}
+
+@keyframes resonance-pulse {
+  0% { 
+    opacity: 0.94; 
+    transform: scale(0.998);
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.002);
+  }
+  100% { 
+    opacity: 0.94; 
+    transform: scale(0.998);
+  }
+}
+
+@keyframes breath {
+  0% { 
+    transform: translateY(0);
+    opacity: 0.96;
+  }
+  50% { 
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+  100% { 
+    transform: translateY(0);
+    opacity: 0.96;
+  }
+}
+
+@keyframes horizontal-sway {
+  0% { 
+    transform: translateX(0);
+  }
+  50% { 
+    transform: translateX(1.5%);
+  }
+  100% { 
+    transform: translateX(0);
+  }
+}
+
+/* ----------------------------
+   ANATOMICAL CLASSES
+   ---------------------------- */
+/* Element emergence */
+.calm-emerge {
+  animation: gentle-appear 0.8s var(--calm-easing) both;
+}
+
+/* Element departure */
+.calm-retire {
+  animation: soft-disappear 0.6s var(--calm-easing) both;
+}
+
+/* Attention pulse */
+.calm-pulse {
+  animation: resonance-pulse var(--resonance-pulse) var(--calm-easing) infinite;
+}
+
+/* Breathing effect */
+.calm-breath {
+  animation: breath var(--breath-duration) ease-in-out infinite;
+}
+
+/* Horizontal sway */
+.calm-sway {
+  animation: horizontal-sway 7s var(--calm-easing) infinite;
+}
+
+/* Background resonance */
+.calm-bg-resonate {
+  animation: 
+    resonance-pulse var(--resonance-pulse) var(--calm-easing) infinite,
+    horizontal-sway 14s var(--calm-easing) infinite;
+}
+
+/* ----------------------------
+   AGENT-SPECIFIC ANIMATIONS
+   ---------------------------- */
+/* Ch@ voice indicator */
+.chat-voice-active {
+  animation: 
+    breath var(--breath-duration) ease-in-out infinite,
+    resonance-pulse var(--resonance-pulse) ease-in-out infinite;
+}
+
+/* CartElle's emotional overlay */
+.cartelle-emotion-pulse {
+  animation: 
+    resonance-pulse 8s var(--calm-easing) infinite,
+    horizontal-sway 20s var(--calm-easing) infinite;
+  animation-delay: 1.5s;
+}
+
+/* Oracle resonance grid */
+.cmatrix-grid {
+  animation: 
+    resonance-pulse 12s linear infinite,
+    horizontal-sway 25s linear infinite;
+  opacity: 0.03;
+}
+
+/* ----------------------------
+   SAFETY CONTROLS
+   ---------------------------- */
+.calm-disable-animations * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.calm-reduced-motion * {
+  animation-duration: 1.5s !important;
+  animation-iteration-count: 1 !important;
+}
+
+/* ----------------------------
+   DYSLEXIA OVERRIDES
+   ---------------------------- */
+[data-dyslexia-mode="true"] .calm-pulse,
+[data-dyslexia-mode="true"] .calm-bg-resonate {
+  animation-name: gentle-appear;
+  animation-duration: 1.2s;
+  animation-iteration-count: 1;
+}

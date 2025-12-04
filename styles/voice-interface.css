@@ -1,0 +1,434 @@
+/* VOICE INTERFACE CORE - Neurodiverse Safe v1.9 */
+/* Licensed under Pantheon Resonance License (PRL) */
+
+/**
+ * SAFETY PROTOCOLS
+ * 1. Visual indicators always accompany auditory cues
+ * 2. Minimum 4.5:1 contrast for all text/controls
+ * 3. Dyslexia-friendly typography and spacing
+ * 4. No animations faster than 500ms cycles
+ * 5. Clear state transitions with emotional resonance
+ */
+
+/* ----------------------------
+   VOICE FOUNDATIONS
+   ---------------------------- */
+.voice-system {
+  --voice-padding: 1.5rem;
+  --voice-radius: 12px;
+  --voice-border: 1.5px;
+  --transition-timing: 0.4s ease;
+  
+  /* Emotional resonance */
+  --resonance-bg: hsl(210, 85%, 92%);
+  --resonance-border: hsl(210, 50%, 80%);
+  --resonance-text: hsl(210, 50%, 30%);
+  --resonance-icon: hsl(210, 70%, 50%);
+}
+
+/* ----------------------------
+   VOICE CONTROLS
+   ---------------------------- */
+.voice-control-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: var(--voice-radius);
+  border: var(--voice-border) solid var(--resonance-border);
+  padding: 0.8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  animation: gentle-appear 0.5s ease;
+}
+
+@keyframes gentle-appear {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+.voice-trigger {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--resonance-icon);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-timing);
+  border: none;
+  position: relative;
+}
+
+.voice-trigger.active {
+  background: hsl(0, 70%, 50%);
+  animation: voice-pulse 1.5s infinite;
+}
+
+@keyframes voice-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--resonance-icon) 50%, transparent); }
+  70% { box-shadow: 0 0 0 12px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.voice-status {
+  font-weight: 500;
+  color: var(--resonance-text);
+  min-width: 120px;
+}
+
+.voice-help-toggle {
+  background: none;
+  border: none;
+  color: var(--resonance-icon);
+  cursor: pointer;
+}
+
+/* ----------------------------
+   VOICE TRANSCRIPT
+   ---------------------------- */
+.voice-transcript {
+  position: fixed;
+  bottom: calc(60px + 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 700px;
+  max-height: 300px;
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: var(--voice-radius);
+  border: var(--voice-border) solid var(--resonance-border);
+  padding: var(--voice-padding);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 999;
+  display: none;
+}
+
+.voice-transcript.active {
+  display: block;
+  animation: gentle-appear 0.5s ease;
+}
+
+.transcript-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.transcript-title {
+  font-weight: 600;
+  color: var(--resonance-text);
+}
+
+.transcript-content {
+  line-height: 1.6;
+  color: var(--resonance-text);
+  min-height: 40px;
+}
+
+.transcript-words {
+  display: inline;
+}
+
+.word {
+  margin-right: 0.3em;
+  position: relative;
+}
+
+.word.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--resonance-icon);
+  animation: word-pulse 1s infinite;
+}
+
+@keyframes word-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ----------------------------
+   VOICE HELP SYSTEM
+   ---------------------------- */
+.voice-help-panel {
+  position: fixed;
+  bottom: calc(60px + 2.5rem);
+  right: 1.5rem;
+  width: 90%;
+  max-width: 400px;
+  max-height: 500px;
+  background: white;
+  border-radius: var(--voice-radius);
+  border: var(--voice-border) solid var(--resonance-border);
+  padding: var(--voice-padding);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  display: none;
+  overflow-y: auto;
+}
+
+.voice-help-panel.active {
+  display: block;
+  animation: gentle-slide 0.5s ease;
+}
+
+@keyframes gentle-slide {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.help-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.help-title {
+  font-weight: 600;
+  color: var(--resonance-text);
+}
+
+.help-category {
+  margin-bottom: 1.8rem;
+}
+
+.category-title {
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  color: var(--resonance-text);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.category-icon {
+  color: var(--resonance-icon);
+}
+
+.command-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.command-item {
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid var(--resonance-border);
+  background: var(--resonance-bg);
+}
+
+.command-phrase {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  color: var(--resonance-text);
+}
+
+.command-desc {
+  font-size: 0.9rem;
+  color: color-mix(in srgb, var(--resonance-text) 60%, transparent);
+}
+
+/* ----------------------------
+   VOICE VISUALIZER
+   ---------------------------- */
+.voice-visualizer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 80px;
+  gap: 4px;
+  margin-top: 1.5rem;
+}
+
+.visualizer-bar {
+  width: 8px;
+  background: var(--resonance-icon);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.1s ease;
+}
+
+/* ----------------------------
+   AGENT-SPECIFIC STYLES
+   ---------------------------- */
+/* Ch@ voice presence */
+.chat-presence {
+  position: relative;
+}
+
+.chat-presence::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--resonance-icon);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: 
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.chat-presence.active::after {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--resonance-icon) 30%, transparent);
+  animation: gentle-pulse 1.5s infinite;
+}
+
+@keyframes gentle-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Oracle resonance integration */
+.oracle-voice .voice-transcript,
+.oracle-voice .voice-help-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+.oracle-voice .voice-transcript::before,
+.oracle-voice .voice-help-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    linear-gradient(90deg, var(--oracle-alpha) 1px, transparent 1px),
+    linear-gradient(180deg, var(--oracle-alpha) 1px, transparent 1px);
+  background-size: 25px 25px;
+  animation: resonance-drift 120s linear infinite;
+  opacity: 0.05;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes resonance-drift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(-50%, -50%); }
+}
+
+/* ----------------------------
+   SAFETY CONTROLS
+   ---------------------------- */
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .voice-trigger.active {
+    animation: none;
+  }
+  
+  .word.active::after {
+    animation: none;
+    opacity: 1;
+  }
+  
+  .chat-presence.active::after {
+    animation: none;
+  }
+  
+  .voice-transcript,
+  .voice-help-panel {
+    animation: none !important;
+  }
+  
+  .oracle-voice .voice-transcript::before,
+  .oracle-voice .voice-help-panel::before {
+    animation: none !important;
+  }
+}
+
+/* Cognitive load reduction */
+.cognitive-reduction .voice-transcript,
+.cognitive-reduction .voice-help-panel {
+  max-width: 600px;
+  padding: 1rem;
+}
+
+.cognitive-reduction .command-item {
+  padding: 0.6rem;
+}
+
+.cognitive-reduction .voice-visualizer {
+  display: none;
+}
+
+/* Dyslexia overrides */
+[data-dyslexia-mode="true"] .transcript-content,
+[data-dyslexia-mode="true"] .command-phrase,
+[data-dyslexia-mode="true"] .command-desc {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+}
+
+[data-dyslexia-mode="true"] .voice-status {
+  font-size: 1.1rem;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: more) {
+  .voice-control-bar {
+    border: 3px solid black !important;
+  }
+  
+  .voice-trigger {
+    border: 2px solid white !important;
+  }
+  
+  .word.active::after {
+    height: 3px !important;
+    background: black !important;
+  }
+}
+
+/* ----------------------------
+   RESPONSIVE ADJUSTMENTS
+   ---------------------------- */
+@media (max-width: 768px) {
+  .voice-control-bar {
+    width: 90%;
+    justify-content: space-between;
+  }
+  
+  .voice-help-toggle span {
+    display: none;
+  }
+  
+  .voice-transcript {
+    max-height: 200px;
+  }
+  
+  .voice-help-panel {
+    right: 5%;
+    width: 90%;
+  }
+}
+
+@media (max-height: 600px) {
+  .voice-transcript {
+    max-height: 150px;
+    bottom: calc(60px + 1.5rem);
+  }
+  
+  .voice-help-panel {
+    max-height: 300px;
+  }
+}
